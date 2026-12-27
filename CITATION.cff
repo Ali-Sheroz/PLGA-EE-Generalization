@@ -20,7 +20,15 @@ authors:
 version: 1.0.0
 date-released: 2026-12-27
 license: MIT
+doi: 10.5281/zenodo.25693343
 repository-code: "https://github.com/Ali-Sheroz/PLGA-EE-Generalization"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25693343
+    description: "Concept DOI — always resolves to the latest version"
+  - type: doi
+    value: 10.5281/zenodo.25693344
+    description: "DOI for version v1.0.0"
 keywords:
   - PLGA
   - nanoparticles

@@ -1,5 +1,7 @@
 # PLGA-EE-Generalization
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25693343.svg)](https://doi.org/10.5281/zenodo.25693343) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Evaluating Encapsulation-Efficiency Prediction for *Unseen* Small-Molecule Drugs in PLGA Nanoparticle Drug-Delivery Systems Using Machine Learning**
 
 ### Can machine learning predict encapsulation efficiency for a drug it has never seen?
@@ -338,4 +340,8 @@ No values or formulations were fabricated or synthetically generated. No oversam
 
 ## Citation
 
-If you use this code or its results, please cite the software via [`CITATION.cff`](CITATION.cff) (GitHub renders a "Cite this repository" button in the sidebar), and cite the source dataset separately as Goren et al. (2025).
+Archived on Zenodo. Cite the **concept DOI**, which always resolves to the latest version:
+
+> Sheroz, A., & Gul, M. (2026). *PLGA-EE-Generalization: evaluating encapsulation-efficiency prediction for unseen small-molecule drugs in PLGA nanoparticles* [Software]. Zenodo. https://doi.org/10.5281/zenodo.25693343
+
+The DOI for this specific release (v1.0.0) is [10.5281/zenodo.25693344](https://doi.org/10.5281/zenodo.25693344). GitHub also renders a "Cite this repository" button from [`CITATION.cff`](CITATION.cff). Please cite the source dataset separately as Goren et al. (2025).
