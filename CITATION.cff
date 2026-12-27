@@ -13,6 +13,10 @@ authors:
   - given-names: Ali
     family-names: Sheroz
     affiliation: "Institute of Biotechnology and Biochemistry, University of Veterinary and Animal Sciences, Lahore, Pakistan"
+  - given-names: Maida
+    family-names: Gul
+    orcid: "https://orcid.org/0009-0009-5570-237X"
+    affiliation: "Institute of Biotechnology and Biochemistry, University of Veterinary and Animal Sciences, Lahore, Pakistan"
 version: 1.0.0
 date-released: 2026-12-27
 license: MIT
