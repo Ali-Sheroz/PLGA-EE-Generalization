@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+type: software
+title: "PLGA-EE-Generalization: evaluating encapsulation-efficiency prediction for unseen small-molecule drugs in PLGA nanoparticles"
+abstract: >-
+  Reproducible analysis testing whether machine-learning models can predict
+  encapsulation efficiency (EE%) in PLGA nanoparticle formulations for
+  small-molecule drugs excluded from model training. Using drug-grouped
+  cross-validation over 430 formulations and 63 drug groups, no candidate model
+  consistently outperformed a mean-prediction baseline for held-out drugs, and
+  predictions showed substantial shrinkage toward the dataset mean.
+authors:
+  - given-names: Ali
+    family-names: Sheroz
+    affiliation: "Institute of Biotechnology and Biochemistry, University of Veterinary and Animal Sciences, Lahore, Pakistan"
+  - given-names: Maida
+    family-names: Gul
+    orcid: "https://orcid.org/0009-0009-5570-237X"
+    affiliation: "Institute of Biotechnology and Biochemistry, University of Veterinary and Animal Sciences, Lahore, Pakistan"
+version: 1.0.0
+date-released: 2026-12-27
+license: MIT
+repository-code: "https://github.com/Ali-Sheroz/PLGA-EE-Generalization"
+keywords:
+  - PLGA
+  - nanoparticles
+  - drug delivery
+  - encapsulation efficiency
+  - machine learning
+  - grouped cross-validation
+  - generalization
+  - reproducibility
+references:
+  - type: data
+    title: "A formulation dataset of poly(lactide-co-glycolide) nanoparticles for small molecule delivery"
+    authors:
+      - family-names: Goren
+        given-names: A
+      - family-names: Bao
+        given-names: Z
+      - family-names: "Martinez Lozano"
+        given-names: J P
+      - family-names: Allen
+        given-names: C
+    journal: "Scientific Data"
+    volume: 12
+    year: 2025
+    doi: 10.1038/s41597-025-05520-9
+    license: CC-BY-4.0
