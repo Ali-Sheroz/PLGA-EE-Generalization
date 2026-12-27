@@ -1,13 +1,31 @@
 # PLGA-EE-Generalization
 
-
 **Evaluating Encapsulation-Efficiency Prediction for *Unseen* Small-Molecule Drugs in PLGA Nanoparticle Drug-Delivery Systems Using Machine Learning**
 
-This undergraduate biotechnology research project evaluates whether encapsulation efficiency in PLGA nanoparticle formulations can be predicted reliably for small-molecule drugs excluded from model training.
+### Can machine learning predict encapsulation efficiency for a drug it has never seen?
+
+**On this dataset, no.** Across repeated drug-grouped cross-validation of 430 PLGA nanoparticle formulations spanning 63 drug groups, **no candidate model consistently outperformed a mean-prediction baseline** for drugs held out of training (pooled out-of-fold MAE: 19.14 ± 0.28 for the baseline, 20.71 ± 3.18 for the best model). Predictions collapsed toward the centre of the EE distribution — the regression slope of predicted versus measured EE was **0.156** against an ideal of 1.0 — systematically overestimating low-EE drugs and underestimating high-EE ones. A Random Forest that appeared to beat the baseline on one fixed partition did not do so across reshuffled partitions.
+
+![Measured versus out-of-fold predicted encapsulation efficiency under drug-grouped cross-validation, showing predictions compressed toward the dataset mean rather than tracking the y = x reference line](results/figures/Fig5_Actual_vs_Predicted_OOF.png)
+
+*Measured versus out-of-fold predicted EE% under drug-grouped cross-validation. Points cluster around the dataset mean instead of following the `y = x` reference line. Singleton drug groups are identified separately.*
+
+**Why it matters:** performance measured by splitting formulations at random allows the same drug to appear in both training and test sets. That design answers a different and much easier question than "what is the EE of a drug we have not formulated before" — which is the question that matters for pre-formulation screening. Drug-grouped evaluation is necessary whenever the intended application is prediction for previously unseen compounds.
 
 > **Research question:** How accurately can machine-learning models predict encapsulation efficiency (EE%) in PLGA nanoparticle formulations for small-molecule drugs excluded from model training?
 
-The scientific focus is **unseen-drug generalization**rather than simply determining whether machine-learning models can predict encapsulation efficiency**. The sole prediction target is **EE%**. Particle size, loading capacity, drug release, toxicity, efficacy, biodistribution, and clinical response are outside the scope of this study as prediction targets.
+**Scope.** The focus is *unseen-drug generalization*, not merely whether EE can be predicted at all. EE% is the sole prediction target. Particle size, loading capacity, drug release, toxicity, efficacy, biodistribution and clinical response are outside the scope of this study as prediction targets.
+
+**Known limitations.** Stated up front, and each is a planned next step rather than a finished result:
+
+- All models used library-default hyperparameters; **no hyperparameter search was performed**, so these results characterise untuned baselines.
+- **No random-split comparison is included yet.** The claim that formulation-level splitting overstates generalization follows from the design argument above, and is not yet quantified side-by-side on this dataset.
+- The reference predictor is the global training mean. A similarity-weighted or study-level baseline would be a harder comparison.
+- Approximately 51% of drug groups contain a single formulation and 62 of 65 drugs appear in only one source publication, so drug identity, study conditions and descriptor values are strongly confounded.
+
+---
+
+This undergraduate biotechnology research project evaluates whether encapsulation efficiency in PLGA nanoparticle formulations can be predicted reliably for small-molecule drugs excluded from model training.
 
 ## Technical Stack
 
@@ -33,7 +51,7 @@ Full dataset provenance and SHA256 integrity records are provided in [`data/READ
 - **Phase 4 — Model training and unseen-drug validation: complete.** Four regression pipelines and a mean-prediction reference were evaluated using `GroupKFold(5)` with `drug_group` as the grouping variable. **Primary finding:** no candidate model consistently outperformed the mean-prediction reference for unseen drugs.
 - **Phase 5 — Explainability and error analysis: complete.** SHAP analysis of the fitted Random Forest and per-drug out-of-fold error analysis were used to examine model behavior and patterns of generalization failure. Predictions showed substantial shrinkage toward the dataset mean, with a regression slope of predicted versus measured EE of **0.156**.
 
-- ## Repository layout
+## Repository layout
 
 ```text
 data/
@@ -314,5 +332,10 @@ python -m venv .venv
 No values or formulations were fabricated or synthetically generated. No oversampling was applied, and data modifications are documented throughout the workflow. Original source files were retained unchanged and verified using SHA256 checksums. Correlations are interpreted as associations rather than evidence of causation, and conclusions about generalization are restricted to the chemical and formulation space represented in the available dataset.
 
 ## License
-The source dataset is distributed under CC BY 4.0 and should be attributed to Goren et al. (2025) using the citation provided above.
-No separate software license is currently granted for the project code; all rights to the code are reserved unless otherwise stated.
+
+- **Code and documentation** (`src/`, `notebooks/`, `requirements.txt`, Markdown files): [MIT License](LICENSE).
+- **Data** (`data/raw/`, and derived files in `data/processed/`): distributed under **CC BY 4.0** and must be attributed to Goren et al. (2025) using the citation given above. See [`data/README.md`](data/README.md) for provenance and SHA256 integrity records.
+
+## Citation
+
+If you use this code or its results, please cite the software via [`CITATION.cff`](CITATION.cff) (GitHub renders a "Cite this repository" button in the sidebar), and cite the source dataset separately as Goren et al. (2025).
