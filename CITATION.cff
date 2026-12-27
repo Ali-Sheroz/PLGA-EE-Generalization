@@ -12,6 +12,7 @@ abstract: >-
 authors:
   - given-names: Ali
     family-names: Sheroz
+    orcid: "https://orcid.org/0009-0008-8337-1654"
     affiliation: "Institute of Biotechnology and Biochemistry, University of Veterinary and Animal Sciences, Lahore, Pakistan"
   - given-names: Maida
     family-names: Gul
